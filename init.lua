@@ -1,14 +1,17 @@
 local on_digiline_receive = function (pos, _, channel, msg)
     local prefix = minetest.get_meta(pos):get_string("prefix")
-    outchn = channel
+    local outchn = channel
     if prefix ~= nil and string.len(prefix) > 0 then -- check if prefix is defined and matches the front part of channel
-            local  startpos,endpos = outchn:find(prefix, 1, true) -- get ending position
-            if startpos == 1 and endpos ~= nil then
-                outchn = string.sub(outchn, endpos+1) -- remove prefix
-                if string.len(outchn) > 0 then
-                    digilines.receptor_send(pos, digilines.rules.default, outchn, msg) -- send it out without the prefix
-                end
-            end
+        local flag = false
+        local startpos,endpos = outchn:find(prefix, 1, true) -- get starting and ending position
+        while startpos == 1 and endpos ~= nil and string.len(outchn) > 0 do -- loop while the prefix matches
+            flag = true -- only send if prefix found
+            outchn = string.sub(outchn, endpos+1) -- remove prefix
+            startpos,endpos = outchn:find(prefix, 1, true) -- maybe recurse if needed
+        end
+        if flag and string.len(outchn) > 0 then
+            digilines.receptor_send(pos, digilines.rules.default, outchn, msg) -- send it out without the prefix
+        end
     end
 end
 

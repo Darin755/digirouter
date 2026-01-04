@@ -10,7 +10,7 @@ Here is how it works:
  
 The idea here is to allow for complex topologies that route messages where they need to go based on the channel name. For instance, sending to a channel called east1-area2-myhouse-dev1 might go though router prefixes east1-, area2-, myhouse- to reach channel dev1
 
-To avoid loops, digiline routers remove all characters up to the last instance of the prefix. This means that if you set a router to dc1- and send it string dc1-dc2-dc3-dc1-test the resulting channel name will be test
+To avoid loops, digiline routers remove all characters up to the last instance of the prefix. This means that if you set a router to dc1- and send it string dc1-dc1-dc1-dc1-test the resulting channel name will be test
 
 ### Note on security and stablity
 
