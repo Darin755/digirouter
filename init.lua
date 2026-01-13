@@ -21,7 +21,12 @@ minetest.register_node("digirouter:router", {
     description = "Digiline router",
     drawtype = "nodebox",
     tiles = {
-        "router_top.png"
+        "router_top.png",
+        "white.png",
+        "white.png",
+        "white.png",
+        "white.png",
+        "white.png"
     },
     walkable = true,
     groups = {dig_immediate=2},
@@ -30,12 +35,12 @@ minetest.register_node("digirouter:router", {
     is_ground_content = false,
     selection_box = {
         type = "fixed",
-        fixed = { -8/16, -6/16, -8/16, 8/16, -3/16, 8/16 },
+        fixed = { -8/16, -7/16, -8/16, 8/16, -4/16, 8/16 },
     },
     node_box = {
         type = "fixed",
         fixed = {
-            { -8/16, -6/16, -8/16, 8/16, -3/16, 8/16 }
+            { -8/16, -7/16, -8/16, 8/16, -4/16, 8/16 }
         }
     },
     digilines =
